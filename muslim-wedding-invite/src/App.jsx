@@ -14,6 +14,8 @@ import {
 import { wedding } from './weddingData'
 import OpeningInvitation from './components/OpeningInvitation/OpeningInvitation'
 import FlowgenBadge from './components/FlowgenBadge'
+import MusicControl from './components/MusicControl/MusicControl'
+import { playMusic } from './components/MusicControl/weddingMusic'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -159,7 +161,10 @@ function App() {
         date={`${wedding.date.label} · ${new Date(wedding.date.iso).getFullYear()}`}
         isOpened={isOpened}
         isAnimationComplete={isAnimationComplete}
-        onOpen={() => setIsOpened(true)}
+        onOpen={() => {
+          playMusic()
+          setIsOpened(true)
+        }}
         onAnimationComplete={() => setIsAnimationComplete(true)}
       />
 
@@ -287,6 +292,7 @@ function App() {
       </AnimatePresence>
 
       {isAnimationComplete && <FlowgenBadge />}
+      <MusicControl visible={isOpened} />
     </>
   )
 }
