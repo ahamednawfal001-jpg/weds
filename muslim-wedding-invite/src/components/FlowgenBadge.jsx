@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from 'lucide-react'
 import './FlowgenBadge.css'
 
 const SITE_URL = 'https://flowgen.labs'
+const CONTACT_URL = 'https://project-9hh3t-ahamednawfal001-2955s-projects.vercel.app/contact'
 const LOGO = { src: '/flowgen-logo.webp', width: 174, height: 56 }
 const EASE = [0.22, 1, 0.36, 1]
 const HOVER_CLOSE_DELAY = 220
@@ -137,7 +138,7 @@ export default function FlowgenBadge({ showAfter = 160 }) {
                 </p>
                 <a
                   className="flowgen-cta"
-                  href={SITE_URL}
+                  href={CONTACT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Create Your Invitation (opens in a new tab)"
